@@ -12,10 +12,12 @@ This record first covered only discussing and adjusting diagrams. Saving steps w
 ## Decision
 
 - **First version:** say it, see it drawn, and change it, one step at a time. Every step is saved, and people can go back to an earlier one.
+- **Both packages:** the first version covers a picture book and a software project. Doing both is what fits the theme.
 - **Second version:** turn the needs into documents.
 
 ## Consequences
 
+- The requirements for the first version are frozen. It is built one step at a time, and Tulun then draws its own structure with it.
 - It covers the core of [ADR-0001](0001-clarify-intent-first.md): reaching a shared, clear intent.
 - It is the fastest way to learn whether people understand the pictures and want to talk on them.
 - Until the second version, documents are written by hand.

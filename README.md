@@ -4,7 +4,9 @@
 
 It can be a software project or a children's picture book. What it looks like depends on the packages you plug in.
 
-> **Status:** documents only, no code yet. The architecture will be added step by step.
+> **Status:** documents only. A first page has been tried, but its code is not here yet. See [what has been tried](docs/architecture.md#what-has-been-tried).
+
+**You don't need to know engineering, or what to say first.** Say whatever comes to mind. Tulun collects it, asks a few questions, and helps you put it in order.
 
 ## How it goes
 
@@ -15,6 +17,16 @@ A child wants to make a picture book:
 3. **You react to the picture.** "No! It's purple, and it's afraid of the dark."
 4. **The agent asks what comes next.** "If it's afraid of the dark, how does it get to the moon?" It doesn't make up the answer.
 5. **The book grows page by page,** until you can leaf through it and tell the story yourself.
+
+```mermaid
+flowchart LR
+  say["You say something"] --> draw["Tulun draws it"]
+  draw --> look["You look at it"]
+  look -->|"change it or add to it"| say
+  draw -.->|"asks a few questions"| say
+  look --> save["Every step and decision is kept"]
+  save --> docs["Documents for different readers"]
+```
 
 A team that takes over an old system without documents can go through the same steps. They say what they want from it, see the structure drawn piece by piece, and correct it as they go.
 
@@ -33,7 +45,8 @@ Pictures are the most basic way to show it. We believe a picture is where people
 The pictures are what you see. Behind them, Tulun:
 
 - **remembers what you need, step by step**
-- **can go back** to an earlier step, through git or something similar
+- **can go back** to any step, through git or something similar
+- **recalls decisions** by date, with the picture and the words behind each one
 - **turns the needs into documents,** of the kind that fits what you are making
 
 What you settle along the way are decisions, and they have to stay usable. Without care, people keep running into the same three problems:
@@ -49,7 +62,7 @@ Tulun is meant to collect decisions, keep them in order, and put them to use in 
 Tulun works like a USB port with its own protocol.
 
 - **Packages** decide what the structure looks like. A picture book package knows characters, scenes and pages. A software package knows modules and flows.
-- **Tools** that offer a similar function can plug in and be swapped. Agents write the adapters that handle the differences.
+- **Tools** that offer a similar function can plug in and be swapped. Mature drawing tools do the drawing, and the agent helps you clarify. Agents write the adapters that handle the differences.
 
 The decisions stay with Tulun, whatever is plugged in.
 
@@ -57,7 +70,9 @@ The decisions stay with Tulun, whatever is plugged in.
 
 The first version covers **saying it, seeing it drawn, and changing it**, one step at a time. Every step is saved, and you can go back to an earlier one.
 
-The second version turns the needs into documents, such as requirements and design documents for a software project.
+It covers both a picture book and a software project.
+
+The second version exports documents from the record, such as ADRs, slides or plain Markdown. Each decision in them leads back to the original words.
 
 Later:
 

@@ -23,6 +23,16 @@ Each record covers one decision. **Accepted** means the maintainer has decided i
 | [0017](0017-say-it-and-see-it-drawn.md) | Say it, and Tulun draws it step by step | Accepted |
 | [0018](0018-core-and-packages.md) | The core knows four things, and packages bring the rest | Proposed |
 | [0019](0019-remember-needs-step-by-step.md) | Behind the pictures, Tulun remembers the needs step by step | Accepted |
-| [0020](0020-the-record-is-the-source.md) | The record of needs is the source | Proposed |
+| [0020](0020-the-record-is-the-source.md) | The record of needs is the source | Proposed, partly accepted by 0026 |
+| [0021](0021-start-with-people-who-cannot-describe-it.md) | Start with people who can't describe what they need | Accepted |
+| [0022](0022-agent-asks-like-a-second-person.md) | The agent asks like a second person in the discussion | Accepted |
+| [0023](0023-mature-tools-draw.md) | Mature tools draw, the agent clarifies | Accepted |
+| [0024](0024-the-picture-fills-the-screen.md) | The picture fills the screen | Accepted |
+| [0025](0025-history-recalls-decisions.md) | History recalls decisions, and stays closed until it is needed | Accepted |
+| [0026](0026-documents-are-exported-from-the-record.md) | Documents are exported from the record and cite each decision | Accepted |
+
+Records that describe behaviour also show it as a diagram, because a picture says far more than text. (Daniel, 2026-12-30 16:25: "因為圖形的表達遠高於文字")
+
+From 0021 on, each record marks its decisions with numbers such as [1]. They lead to the original words at the end of the record: who said it, when, and a translation.
 
 Start with [0017](0017-say-it-and-see-it-drawn.md), the product definition, and [0019](0019-remember-needs-step-by-step.md), what happens behind it. The reasons behind it are in [0001](0001-clarify-intent-first.md), [0002](0002-decisions-are-what-lasts.md) and [0015](0015-people-do-the-thinking.md).

@@ -1,6 +1,6 @@
 # ADR-0020: The record of needs is the source
 
-- Status: Proposed
+- Status: Proposed. That documents are exported from the record is accepted in [ADR-0026](0026-documents-are-exported-from-the-record.md)
 - Date: 2026-12-30
 
 ## Context
@@ -12,7 +12,7 @@
 1. **The record is the source.** Pictures and documents are generated from it. A change made on a picture goes into the record first.
 2. **Going back adds a step.** It restores an earlier state as a new step, and the history in between is kept.
 3. **Documents carry only the decisions in force.** Superseded ones stay in the record.
-4. **People see "go back a page", never git.** Commits and branches stay behind the scenes.
+4. **People see "go back a page", never git.** How history is shown is accepted in [ADR-0025](0025-history-recalls-decisions.md). Commits and branches stay behind the scenes.
 5. **Tulun checks for contradictions itself.** Git notices when two people edit the same text. It doesn't notice two statements in different places that contradict each other, such as a purple dinosaur on one page and a green one on another.
 
 ## To test first

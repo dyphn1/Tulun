@@ -2,7 +2,49 @@
 
 In Tulun you say what you have in mind, and it [draws the structure step by step](adr/0017-say-it-and-see-it-drawn.md). [People do the thinking](adr/0015-people-do-the-thinking.md). The agent draws, organises and brings facts. Behind the pictures, Tulun [remembers the needs step by step](adr/0019-remember-needs-step-by-step.md). This draft covers the first version.
 
-**Nothing here has been run yet.** It is based on reading each project's code and documentation.
+## The top level
+
+```mermaid
+classDiagram
+  direction LR
+  class Person {
+    says the intent
+    makes decisions
+  }
+  class Tulun {
+    collects and asks
+    keeps organising
+    records every step
+  }
+  class PictureOutput["Picture output"] {
+    concept picture
+    picture book
+    engineering diagram
+  }
+  class Documents {
+    ADR, slides, Markdown
+    marks whose decision it is
+  }
+  Person --> Tulun : talks
+  Tulun --> PictureOutput : draws through tools
+  PictureOutput --> Person : looks and adds
+  Tulun --> Documents : exports, as often as wanted
+  PictureOutput --> Documents : adds pictures
+```
+
+The four boxes and their order are [accepted](adr/0022-agent-asks-like-a-second-person.md), and so is [how documents come out](adr/0026-documents-are-exported-from-the-record.md). The arrow back to the person and the three kinds of picture output put earlier decisions into this picture.
+
+## What has been tried
+
+The trial code is not in this repository yet.
+
+- **One core, two packages.** One core carried a picture book and a software project without changes. [ReqSeq](https://github.com/ThomasBirkmaier/ReqSeq) kept the steps and [mcp_excalidraw](https://github.com/yctimlin/mcp_excalidraw) drew them. The steps were scripted, and so were the hand edits.
+- **What that trial could not do.** It found only conflicts between exact values. ReqSeq did not stop an agent from approving its own entry. The drawing tool could overwrite hand edits, so the adapter has to guard them.
+- **A page that draws while you talk.** It saves every step, can return to any of them, asks questions and marks decisions. A real agent has answered one sentence there. The follow-up questions and the marking of decisions have only been tested with prepared answers. Its record is kept in the page and not in git.
+
+Everything else here comes from reading each project's code and documentation.
+
+## The parts
 
 ```mermaid
 flowchart LR
@@ -25,14 +67,15 @@ flowchart LR
 | --- | --- | --- |
 | Core | Holds what the person described and what was decided | [Accepted](adr/0011-tulun-owns-decisions.md) for decisions. The four things it knows are [proposed](adr/0018-core-and-packages.md) |
 | Record of steps | Remembers the needs step by step, and can go back | [Accepted](adr/0019-remember-needs-step-by-step.md). Git is the first candidate. How it works is [proposed](adr/0020-the-record-is-the-source.md) |
-| Documents | Put the needs into a fixed form, such as requirements or ADRs | [Accepted](adr/0019-remember-needs-step-by-step.md). [Second version](adr/0004-first-version-scope.md) |
+| Screen | The picture fills it. History opens only when needed | [Accepted](adr/0024-the-picture-fills-the-screen.md), and [history](adr/0025-history-recalls-decisions.md) |
+| Documents | Exported from the record in a fixed form, with the original words behind each decision | [Accepted](adr/0026-documents-are-exported-from-the-record.md). [Second version](adr/0004-first-version-scope.md) |
 | Packages | Decide what the structure looks like | [Accepted](adr/0017-say-it-and-see-it-drawn.md). What exactly a package brings is [proposed](adr/0018-core-and-packages.md) |
 | Protocol | Says what something must do to plug in | [Accepted](adr/0006-plug-in-like-usb.md). Its details are [proposed](adr/0012-protocol-details.md) |
 | Adapter layer | Handles tools that don't match the protocol | [Accepted](adr/0010-agents-write-adapters.md) |
 | Shell | Conversations, members, plugins | [Accepted](adr/0007-pi-roam-as-first-shell.md): Pi Roam first |
 | Isolation and rules | Limit what an agent can reach and do | [Proposed](adr/0014-two-permission-layers.md) |
 
-For the software package, System Map, Drawhaus and Next AI Draw.io are candidate drawing tools, and Docuvia is expected to supply code knowledge. None has been chosen or tried. Drawing tools for a picture book have not been researched yet.
+[Mature tools draw](adr/0023-mature-tools-draw.md), and the agent clarifies. For the software package, System Map, Drawhaus and Next AI Draw.io are candidates, and Docuvia is expected to supply code knowledge. For the look, open-slide is tried first. None has been chosen.
 
 ## What probably has to be written
 
@@ -44,7 +87,8 @@ For the software package, System Map, Drawhaus and Next AI Draw.io are candidate
 
 ## What only a trial can show
 
-- Whether the same core carries both a picture book and a software project.
+- Whether the core still holds when people talk freely, not from a script.
+- Whether the agent marks decisions correctly, and asks questions that help.
 - What going back does to later steps that depend on the one being undone.
 - Whether a person and an agent really read the same picture the same way.
 - Whether an agent can write an adapter that passes the checks without help.

@@ -21,6 +21,8 @@ A decision comes from a step in the record ([ADR-0019](0019-remember-needs-step-
 
 Git can't do the comparison in the last rule. It finds edits to the same text, not two statements that contradict each other, so Tulun has to check the decisions itself.
 
+Two points are settled since: a decision is recorded with the person who made it ([ADR-0026](0026-documents-are-exported-from-the-record.md)), and when two people disagree both versions stay, marked as undecided ([ADR-0024](0024-the-picture-fills-the-screen.md)).
+
 ## To test first
 
 - Where a decision goes when its part is merged, split or deleted.

@@ -21,6 +21,18 @@ The basic flow, using the picture book as the example:
 4. **The agent asks what comes next.** "If it's afraid of the dark, how does it get to the moon?" It doesn't make up the answer.
 5. **The book grows page by page,** until the person can leaf through it and tell the story.
 
+The same flow as a picture:
+
+```mermaid
+flowchart LR
+  say["Person says something"] --> draw["Agent draws one step"]
+  draw --> look["Person reacts to the picture"]
+  look -->|"not like that"| draw
+  look -->|"yes"| ask["Agent asks what comes next"]
+  ask --> say
+  look -->|"nothing left to add"| done["Person can tell the whole story from it"]
+```
+
 ## Consequences
 
 - Architecture, fishbone and the other engineering diagrams are not part of the core. This supersedes the list of five kinds in [ADR-0003](0003-diagrams-as-the-basic-form.md). A package can still bring them.

@@ -17,6 +17,13 @@ Tulun is for clarifying needs. Its back end does three things:
 
 Git is the first candidate, not a fixed choice.
 
+```mermaid
+flowchart LR
+  s1["Step 1"] --> s2["Step 2"] --> s3["Step 3"] --> s4["Step 4: back to step 2"] --> s5["Step 5"]
+  s2 -.->|"restored"| s4
+  s5 --> docs["Documents"]
+```
+
 ## Consequences
 
 - Every step has to be saved in a form that Tulun can return to.

@@ -11,6 +11,23 @@ An agent is well suited to working out how two tools differ. But a model that tr
 
 An agent writes the adapter when a tool is added, and repairs it when the tool changes. Everyday reads and writes go through that tested adapter, not through a model.
 
+```mermaid
+sequenceDiagram
+  participant T as Tulun
+  participant A as Adapter
+  participant X as Tool
+  participant G as Agent
+  G->>A: Writes the adapter and tests it
+  loop Every day
+    T->>A: Read or write
+    A->>X: In the tool's own format
+    X-->>A: Result
+    A-->>T: Result
+  end
+  X->>A: The tool changes and the adapter fails
+  G->>A: Repairs it, and the tests run again
+```
+
 ## Consequences
 
 - An adapter needs tests before it is used.
