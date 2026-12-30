@@ -1,6 +1,6 @@
 # ADR-0003: Diagrams are the basic form
 
-- Status: Accepted
+- Status: Accepted. The five kinds are superseded by [ADR-0017](0017-say-it-and-see-it-drawn.md)
 - Date: 2026-12-30
 
 ## Context
@@ -18,8 +18,11 @@ Start with five kinds, each simplified until anyone can read it, including peopl
 - The **flow** diagram shows only the order of steps and who does each one.
 - The **composition** diagram, also called the object diagram, shows what a stage or part is made of: the information it needs and the tools it uses. An early demo drew it as data moving around, and it could not be told apart from the flow diagram.
 
+## What still holds
+
+Pictures as the most basic way to show intent, and the belief behind it. The five kinds are no longer part of the core. They can come with a package for software projects.
+
 ## Consequences
 
 - Other forms can be added later. A prototype is already planned.
-- A diagram tool may not support all five kinds. The composition diagram in particular needs its own layout.
 - The belief should be tested: show the same diagram to a person and an agent, and compare what each says it means.

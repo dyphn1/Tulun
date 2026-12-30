@@ -4,6 +4,8 @@ Compiled on 2026-12-30. Licences come from each project's licence file, and date
 
 Projects that could plug in for a specific function are in [devices.md](devices.md).
 
+This review was made for software projects. Tools for other packages, such as a picture book, have not been researched yet.
+
 ## Shells
 
 | Project | Licence | Last commit | Commercial use | Notes |

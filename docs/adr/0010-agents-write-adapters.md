@@ -5,7 +5,7 @@
 
 ## Context
 
-An agent is well suited to working out how two tools differ. But a model that translates every read and write may give a different result each time, and a diagram could slowly lose data.
+An agent is well suited to working out how two tools differ. But a model that translates every read and write may give a different result each time, and what was drawn could slowly lose data.
 
 ## Decision
 

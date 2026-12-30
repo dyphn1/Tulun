@@ -16,4 +16,4 @@ Tulun's lasting value is in how decisions are collected, managed and used afterw
 - No tool may become the only place where decisions live.
 - Tulun stores decisions itself ([ADR-0011](0011-tulun-owns-decisions.md)). How it manages them is still proposed ([ADR-0013](0013-decision-lifecycle.md)).
 - Discussions are kept from the first day, so that requirement documents, design documents and ADRs can be written from them later.
-- The first version ([ADR-0004](0004-first-version-scope.md)) does not record decisions yet. How the two fit together is open.
+- Needs are remembered step by step ([ADR-0019](0019-remember-needs-step-by-step.md)). The first version already saves every step ([ADR-0004](0004-first-version-scope.md)).

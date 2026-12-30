@@ -10,13 +10,11 @@
 ## Proposal
 
 1. **Transport:** use MCP, which many of the tools reviewed already support.
-2. **Classes:** group tools by function, for example shell, diagram, discussion, code knowledge and isolation.
+2. **Classes:** group tools by function, for example shell, drawing, discussion, code knowledge and isolation.
 3. **Description on connect:** a tool reports its class, its capabilities and its version. Where something optional is missing, the agent fills in, or Tulun says that it is unavailable.
 4. **Spec and conformance tests for each class:** the spec says what is required and what is optional, and the tests show whether a tool or an adapter passes.
 5. **No adapter needed for a tool that follows the spec.** Others connect through an adapter.
-6. **Start small:** the first version specifies only the diagram class.
-
-The diagram class spec is upcoming work.
+6. **Start small:** write one spec first. There is a draft for [diagram tools](../specs/software-diagram-tools.md), which belongs to the software package ([ADR-0018](0018-core-and-packages.md)).
 
 ## To test first
 

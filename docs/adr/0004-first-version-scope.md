@@ -1,19 +1,22 @@
-# ADR-0004: The first version stops at discussing and adjusting diagrams
+# ADR-0004: The first version draws, saves each step and can go back
 
 - Status: Accepted
 - Date: 2026-12-30
 
 ## Context
 
-The full flow has six steps: state the goal and resources, draw the first diagrams, discuss and adjust, record decisions, write documents, build a prototype.
+The full flow has three parts: a person says what they want and changes what gets drawn, the back end remembers each step, and the needs become documents ([ADR-0017](0017-say-it-and-see-it-drawn.md), [ADR-0019](0019-remember-needs-step-by-step.md)).
+
+This record first covered only discussing and adjusting diagrams. Saving steps was added because steps that aren't saved from the start can't be recovered later.
 
 ## Decision
 
-The first version covers the first three steps.
+- **First version:** say it, see it drawn, and change it, one step at a time. Every step is saved, and people can go back to an earlier one.
+- **Second version:** turn the needs into documents.
 
 ## Consequences
 
 - It covers the core of [ADR-0001](0001-clarify-intent-first.md): reaching a shared, clear intent.
-- It is the fastest way to learn whether people understand the diagrams and want to talk on them.
-- People write down decisions and documents by hand for now.
-- Discussions are still saved, so the later steps have something to work from.
+- It is the fastest way to learn whether people understand the pictures and want to talk on them.
+- Until the second version, documents are written by hand.
+- Managing decisions, with replacements and conflicts, and building a prototype come later. No version has been set for them.
