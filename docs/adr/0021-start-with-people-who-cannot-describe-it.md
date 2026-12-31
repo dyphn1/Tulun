@@ -32,7 +32,7 @@ flowchart TD
 ## Consequences
 
 - Nobody has to choose a diagram type before starting.
-- Tulun doesn't open with a question or a form.
+- Tulun doesn't open with a question or a form. Since [ADR-0027](0027-the-opening-guides-and-tags.md), people may pick an identity or an intent at the start, and can skip it.
 - Things appear loose at first. When the agent arranges them itself, that is marked as the agent's.
 - The positioning is narrow on purpose. It doesn't list everything Tulun can do.
 

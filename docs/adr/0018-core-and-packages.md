@@ -26,6 +26,8 @@ A package brings the kinds of parts and how to draw them.
 
 A package can use tools that plug in through the protocol ([ADR-0006](0006-plug-in-like-usb.md)). The first draft spec, for [diagram tools](../specs/software-diagram-tools.md), belongs to the software package.
 
+Two points are settled since: packages carry tags, and the agent filters them by intent ([ADR-0028](0028-packages-carry-tags.md)). People can start talking before any package is chosen ([ADR-0027](0027-the-opening-guides-and-tags.md)). Whether that works in practice still has to be tried.
+
 ## To test first
 
 - Take one picture book and one software project through the same flow. If the core has to change for either one, the split is wrong.

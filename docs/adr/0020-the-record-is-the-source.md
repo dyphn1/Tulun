@@ -1,6 +1,6 @@
 # ADR-0020: The record of needs is the source
 
-- Status: Proposed. That documents are exported from the record is accepted in [ADR-0026](0026-documents-are-exported-from-the-record.md)
+- Status: Proposed. That documents are exported from the record is accepted in [ADR-0026](0026-documents-are-exported-from-the-record.md), and that the record is kept apart from what is shown in [ADR-0029](0029-everything-shown-is-html5.md)
 - Date: 2026-12-30
 
 ## Context

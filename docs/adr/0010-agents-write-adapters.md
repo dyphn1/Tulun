@@ -31,5 +31,6 @@ sequenceDiagram
 ## Consequences
 
 - An adapter needs tests before it is used.
+- Since [ADR-0028](0028-packages-carry-tags.md), the agent also puts tags on when it writes the adapter, and tests both together.
 - When a tool changes and its adapter fails, the agent repairs it and the tests run again.
 - Whether an agent can do this without help still has to be tried.

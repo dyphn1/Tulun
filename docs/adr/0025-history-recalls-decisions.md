@@ -31,6 +31,7 @@ flowchart TD
 
 ## Consequences
 
+- Since [ADR-0030](0030-tool-style-and-function-bar.md), people open the history from the function bar on the left. The bar is folded too, so nothing about the history shows until someone wants it.
 - Opened, the history is grouped by date and shows decisions first. Opening one shows the picture as it was, the original words, who said them and when.
 - People never see git terms.
 - Rolling back offers two choices in the trial page: return to a step, or take back only that step. A rollback is itself a step, so it can be undone.

@@ -31,7 +31,7 @@ flowchart LR
 
 - Drawing tools plug in through the port ([ADR-0006](0006-plug-in-like-usb.md)), so different pictures can use different tools.
 - People should be able to choose a style, and speed has to be balanced with how accurate the style is. [3]
-- [open-slide](https://github.com/open-slide/open-slide) is the first candidate to try, for the third picture. It has not been chosen.
+- [open-slide](https://github.com/open-slide/open-slide) is the first candidate to try, for the third picture. It has not been chosen. Tried on 2026-12-31, it gave layout and colours but no illustrations, so the agent still drew the shapes ([ADR-0030](0030-tool-style-and-function-bar.md)).
 - The trial page still draws simple boxes itself until a tool is connected.
 
 ## Original words

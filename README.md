@@ -6,7 +6,7 @@ It can be a software project or a children's picture book. What it looks like de
 
 > **Status:** documents only. A first page has been tried, but its code is not here yet. See [what has been tried](docs/architecture.md#what-has-been-tried).
 
-**You don't need to know engineering, or what to say first.** Say whatever comes to mind. Tulun collects it, asks a few questions, and helps you put it in order.
+**You don't need to know engineering, or what to say first.** Say whatever comes to mind, continue a project, or pick what you want to make. Tulun collects it, asks a few questions, and helps you put it in order.
 
 ## How it goes
 
@@ -20,7 +20,8 @@ A child wants to make a picture book:
 
 ```mermaid
 flowchart LR
-  say["You say something"] --> draw["Tulun draws it"]
+  say["You say something"] --> guide["Tulun guides, tags the intent, and finds packages that fit"]
+  guide --> draw["Tulun draws it"]
   draw --> look["You look at it"]
   look -->|"change it or add to it"| say
   draw -.->|"asks a few questions"| say
@@ -62,7 +63,9 @@ Tulun is meant to collect decisions, keep them in order, and put them to use in 
 Tulun works like a USB port with its own protocol.
 
 - **Packages** decide what the structure looks like. A picture book package knows characters, scenes and pages. A software package knows modules and flows.
+- **Tags** say what each package is good for. The agent uses them to find the ones that fit your intent.
 - **Tools** that offer a similar function can plug in and be swapped. Mature drawing tools do the drawing, and the agent helps you clarify. Agents write the adapters that handle the differences.
+- **Everything you see is HTML5,** so a drawing tool only has to deliver something that opens in a browser.
 
 The decisions stay with Tulun, whatever is plugged in.
 
@@ -83,7 +86,7 @@ Later:
 
 - [Decisions](docs/adr/README.md): what is settled and what is only proposed
 - [Architecture](docs/architecture.md): draft for the first version
-- [Discussion summary](docs/discussions/2026-12-30.md): conclusions and reasons
+- Discussion summaries: conclusions and reasons, [2026-12-30](docs/discussions/2026-12-30.md) and [2026-12-31](docs/discussions/2026-12-31.md)
 - [Diagram tools for the software package](docs/specs/software-diagram-tools.md): draft of what a tool must do to plug in
 - [Projects reviewed](docs/research/README.md): licences, last updates and features
 - [Candidate devices](docs/research/devices.md): existing projects that could plug in, and what is missing
@@ -91,6 +94,7 @@ Later:
 ## Open questions
 
 - Are parts, relations, order and decisions enough for the core? ([ADR-0018](docs/adr/0018-core-and-packages.md))
+- Which kinds of tag do packages need, and how does the agent choose? ([ADR-0028](docs/adr/0028-packages-carry-tags.md))
 - Which rules keep people thinking for themselves? ([ADR-0016](docs/adr/0016-rules-that-keep-people-thinking.md))
 - How do the record, going back and the documents work together? ([ADR-0020](docs/adr/0020-the-record-is-the-source.md))
 - Is git the right base for the record, or something else? ([ADR-0019](docs/adr/0019-remember-needs-step-by-step.md))
