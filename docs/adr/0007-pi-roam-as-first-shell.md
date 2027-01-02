@@ -1,6 +1,6 @@
 # ADR-0007: Pi Roam is the first shell
 
-- Status: Accepted
+- Status: Superseded by [ADR-0032](0032-functions-packages-and-ports.md)
 - Date: 2026-12-30
 
 ## Context

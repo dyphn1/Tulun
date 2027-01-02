@@ -42,6 +42,7 @@ The trial code is not in this repository yet.
 - **What that trial could not do.** It found only conflicts between exact values. ReqSeq did not stop an agent from approving its own entry. The drawing tool could overwrite hand edits, so the adapter has to guard them.
 - **A page that draws while you talk.** It saves every step, can return to any of them, asks questions and marks decisions. A real agent has answered one sentence there. The follow-up questions and the marking of decisions have only been tested with prepared answers. Its record is kept in the page and not in git.
 - **Four styles of one picture.** [open-slide](https://github.com/open-slide/open-slide) gave layout and colours but no illustrations, so the agent still drew the shapes. The page now has the professional-tool style and a function bar on the left. Daniel has tried the bar. Touch has only been simulated.
+- **One folder on two platforms.** The same functions, packages and page ran as a plugin in Claude Code and in Codex and gave the same record. The model was a fake one with a script, and there was no real browser. See [ADR-0032](adr/0032-functions-packages-and-ports.md#what-a-trial-showed).
 
 Everything else here comes from reading each project's code and documentation.
 
@@ -49,9 +50,12 @@ Everything else here comes from reading each project's code and documentation.
 
 ```mermaid
 flowchart LR
-  person["Person"] <--> shell["Shell: Pi Roam first"]
-  shell <--> core
-  shell --> opening
+  person["Person"] <--> platform["Platform with an agent, for example Claude Code or Codex"]
+  platform <--> port["Port: MCP and a thin plugin"]
+  port <--> core
+  port --> opening
+  screen["Picture in a browser"] <--> core
+  person <--> screen
   subgraph tulun["Tulun"]
     opening["Opening: guides, and tags the intent"] --> core
     core["Core: parts, relations, order, decisions"] <--> protocol["Protocol"]
@@ -63,7 +67,7 @@ flowchart LR
   software["Package with tags: software project"] <--> protocol
   agent -.->|"filters packages by intent"| protocol
   adapters <--> tools["Tools: drawing, discussion, code knowledge, isolation"]
-  agent["Agent"] <--> core
+  platform --- agent["Agent"]
   agent -.->|"writes and repairs"| adapters
 ```
 
@@ -75,11 +79,11 @@ flowchart LR
 | Screen | The picture fills it. A folded bar on the left holds the history and the pictures | [Accepted](adr/0024-the-picture-fills-the-screen.md), with [history](adr/0025-history-recalls-decisions.md), and [style and bar](adr/0030-tool-style-and-function-bar.md) |
 | What is shown | HTML5, kept apart from the record | [Accepted](adr/0029-everything-shown-is-html5.md) |
 | Documents | Exported from the record in a fixed form, with the original words behind each decision | [Accepted](adr/0026-documents-are-exported-from-the-record.md). [Second version](adr/0004-first-version-scope.md) |
-| Packages | Decide what the structure looks like | [Accepted](adr/0017-say-it-and-see-it-drawn.md). What exactly a package brings is [proposed](adr/0018-core-and-packages.md) |
+| Packages | Decide what the structure looks like | [Accepted](adr/0017-say-it-and-see-it-drawn.md), and [kept apart](adr/0032-functions-packages-and-ports.md) from the core. What exactly a package brings is [proposed](adr/0018-core-and-packages.md) |
 | Tags | Say what a package is good for, so that the agent can filter by intent | [Accepted](adr/0028-packages-carry-tags.md). The kinds of tag and the way of choosing are proposed there |
-| Protocol | Says what something must do to plug in | [Accepted](adr/0006-plug-in-like-usb.md). Its details are [proposed](adr/0012-protocol-details.md) |
+| Protocol | Says what something must do to plug in | [Accepted](adr/0006-plug-in-like-usb.md), on top of [MCP](adr/0032-functions-packages-and-ports.md). Its other details are [proposed](adr/0012-protocol-details.md) |
 | Adapter layer | Handles tools that don't match the protocol | [Accepted](adr/0010-agents-write-adapters.md) |
-| Shell | Conversations, members, plugins | [Accepted](adr/0007-pi-roam-as-first-shell.md): Pi Roam first |
+| Port | Connects Tulun to the platforms people already use. The platform holds the conversation and runs the agent | [Accepted](adr/0032-functions-packages-and-ports.md). The first platforms, the thin plugin and [which browser shows the picture](adr/0032-functions-packages-and-ports.md#which-browser-shows-the-picture) are proposed there |
 | Isolation and rules | Limit what an agent can reach and do | [Proposed](adr/0014-two-permission-layers.md) |
 
 [Mature tools draw](adr/0023-mature-tools-draw.md), and the agent clarifies. For the software package, System Map, Drawhaus and Next AI Draw.io are candidates, and Docuvia is expected to supply code knowledge. For the look, open-slide was tried first. None has been chosen.
@@ -102,7 +106,9 @@ flowchart LR
 - Whether an agent can write an adapter that passes the checks without help.
 - What is lost when a structure moves between tools and back.
 - Whether role checks work in every conversation.
-- Whether the Pi Roam plugins work together. Pi Roam and its plugins are still new.
-- Whether Docuvia can be used from inside a VM. MCP servers that Pi Roam starts locally run outside it.
+- Whether a real agent keeps to Tulun's way of asking when the platform holds the conversation.
+- Whether a third platform can be added without changing the core.
+- Whether people are fine with talking beside the picture instead of in it, and whether a pane is wide enough for the picture.
+- Whether Docuvia can be used from inside a VM.
 
-Pi Roam's security notes do not cover opening it directly to the internet, so the first version is for people who know each other.
+The picture is served only on the person's own computer. How several people share one record is still open, and the first version is for people who know each other.

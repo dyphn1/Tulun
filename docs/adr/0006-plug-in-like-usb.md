@@ -15,6 +15,7 @@ As with USB, a protocol sits behind the port. Tulun defines the protocol, and an
 
 ## Consequences
 
+- Since [ADR-0032](0032-functions-packages-and-ports.md), Tulun itself also plugs into the platforms people already use. There is no shell around it to choose first.
 - Packages plug in too, and decide what the structure looks like. See [ADR-0017](0017-say-it-and-see-it-drawn.md).
 - The question changes from "which tool do we build on" to "what must a tool do to plug in".
 - Drawhaus, Next AI Draw.io, System Map and the Pi Roam board are all possible devices.

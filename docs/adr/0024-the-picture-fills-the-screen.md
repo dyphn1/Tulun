@@ -50,6 +50,7 @@ flowchart LR
 - When two people disagree, both versions stay and are marked as undecided.
 - The look itself is settled later, with dedicated UI/UX tools or skills. [3] The base style is chosen in [ADR-0030](0030-tool-style-and-function-bar.md).
 - What sits on the left is settled there too: a function bar that stays folded, with the history, the pictures and the next picture.
+- [ADR-0032](0032-functions-packages-and-ports.md) proposes that on a platform people talk to their agent there, and the input row in the picture is off. In a platform's own browser the picture is a pane beside the conversation, so it fills that pane and not the screen.
 - Who decided what is not shown here. See [ADR-0025](0025-history-recalls-decisions.md).
 
 ## Not decided

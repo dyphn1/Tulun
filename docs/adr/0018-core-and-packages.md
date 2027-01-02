@@ -1,6 +1,6 @@
 # ADR-0018: The core knows four things, and packages bring the rest
 
-- Status: Proposed
+- Status: Proposed. The split between core and packages is accepted in [ADR-0032](0032-functions-packages-and-ports.md)
 - Date: 2026-12-30
 
 ## Context
@@ -27,6 +27,8 @@ A package brings the kinds of parts and how to draw them.
 A package can use tools that plug in through the protocol ([ADR-0006](0006-plug-in-like-usb.md)). The first draft spec, for [diagram tools](../specs/software-diagram-tools.md), belongs to the software package.
 
 Two points are settled since: packages carry tags, and the agent filters them by intent ([ADR-0028](0028-packages-carry-tags.md)). People can start talking before any package is chosen ([ADR-0027](0027-the-opening-guides-and-tags.md)). Whether that works in practice still has to be tried.
+
+The trial for [ADR-0032](0032-functions-packages-and-ports.md) took one picture book and one software project through the same core without changing it. Its sentences and answers were scripted. That core holds more than four things: it also keeps rules, open questions and what people said. So the number four needs another look.
 
 ## To test first
 
