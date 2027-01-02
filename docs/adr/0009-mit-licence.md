@@ -11,7 +11,7 @@ This repository is licensed under MIT.
 
 | Project | Licence | Fit |
 | --- | --- | --- |
-| Pi Roam, Drawhaus, Docuvia | MIT | Fits. Keep their copyright notices |
+| bb, Pi Roam, Drawhaus, Docuvia | MIT | Fits. Keep their copyright notices |
 | Next AI Draw.io | Apache 2.0 | Fits. Its code stays under Apache 2.0, so include that licence and mark changed files |
 
 ## Consequences

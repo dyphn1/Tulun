@@ -10,7 +10,7 @@ Each record covers one decision. **Accepted** means the maintainer has decided i
 | [0004](0004-first-version-scope.md) | The first version draws, saves each step and can go back | Accepted |
 | [0005](0005-integrate-existing-projects.md) | Integrate existing projects first | Accepted |
 | [0006](0006-plug-in-like-usb.md) | Tulun is a USB-like port with its own protocol | Accepted |
-| [0007](0007-pi-roam-as-first-shell.md) | Pi Roam is the first shell | Accepted |
+| [0007](0007-pi-roam-as-first-shell.md) | Pi Roam is the first shell | Superseded by 0031 |
 | [0008](0008-name-tulun.md) | The name is Tulun | Accepted |
 | [0009](0009-mit-licence.md) | Tulun uses the MIT licence | Accepted |
 | [0010](0010-agents-write-adapters.md) | Agents write adapters, and adapters do the daily work | Accepted |
@@ -34,6 +34,7 @@ Each record covers one decision. **Accepted** means the maintainer has decided i
 | [0028](0028-packages-carry-tags.md) | Packages carry tags, and the agent filters by intent | Accepted, details proposed |
 | [0029](0029-everything-shown-is-html5.md) | Everything shown is HTML5, and the record is kept apart | Accepted |
 | [0030](0030-tool-style-and-function-bar.md) | A professional-tool style, and a function bar that folds away | Accepted, the schema comes later |
+| [0031](0031-bb-as-first-shell.md) | bb is the first shell | Accepted, the install script is proposed |
 
 Records that describe behaviour also show it as a diagram, because a picture says far more than text. (Daniel, 2026-12-30 16:25: "因為圖形的表達遠高於文字")
 

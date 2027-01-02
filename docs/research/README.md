@@ -1,6 +1,6 @@
 # Projects reviewed
 
-Compiled on 2026-12-30. Licences come from each project's licence file, and dates are the last commit on the default branch. Features come from documentation and code. **Nothing was installed or run.**
+Compiled on 2026-12-30. Licences come from each project's licence file, and dates are the last commit on the default branch. Features come from documentation and code. **Nothing was installed or run,** except bb.
 
 Projects that could plug in for a specific function are in [devices.md](devices.md).
 
@@ -10,12 +10,21 @@ This review was made for software projects. Tools for other packages, such as a 
 
 | Project | Licence | Last commit | Commercial use | Notes |
 | --- | --- | --- | --- | --- |
-| [Pi Roam](https://github.com/earendil-works/pi) | MIT | 2026-12-30 | Yes | Chosen as the first shell |
+| [Pi Roam](https://github.com/earendil-works/pi) | MIT | 2026-12-30 | Yes | The first choice, replaced by bb in [ADR-0031](../adr/0031-bb-as-first-shell.md). Better for several people. Signs in to the Claude plan itself |
 | [QM](https://github.com/yc-software/qm) | MIT | 2026-12-30 | Yes | Alternative. Strong on Slack and approvals. Interface changes mostly need a fork |
 | [AgentTeams](https://github.com/agentscope-ai/AgentTeams) | Apache 2.0 | 2026-12-29 | Yes | Has a task board. Worth another look when work assignment is added |
 | [AgenticOS](https://github.com/vstorm-co/agenticos) | Apache 2.0 | 2026-12-29 | After replacing a part | Its PDF component, PyMuPDF, is AGPL |
 | [OpenBot](https://github.com/CopilotKit/openbot) | MIT, plus an Intelligence licence | 2026-12-29 | Production needs a paid licence | Does not meet the shell requirement |
 | [Multica](https://github.com/multica-ai/multica) | Apache 2.0 with conditions | 2026-12-30 | Hosting for other organisations needs a commercial licence | Does not meet the shell requirement |
+
+Added on 2027-01-02, when people's own subscriptions became a requirement:
+
+| Project | Licence | Last commit | Whose agent runs | Notes |
+| --- | --- | --- | --- | --- |
+| [bb](https://github.com/get-bb/bb) | MIT | 2027-01-01 | The person's own Claude Code, Codex and others | Chosen as the first shell. A plugin can have a whole page |
+| [Paseo](https://github.com/getpaseo/paseo) | Apache 2.0 | 2027-01-02 | The person's own Claude Code, Codex and others | Second choice. HTML has to go into an isolated frame |
+| [T3 Code](https://github.com/pingdotgg/t3code) | MIT, except its name and icons | 2027-01-01 | The person's own Claude Code, Codex and others | No plugins for the interface |
+| [DeerFlow](https://github.com/bytedance/deer-flow) | MIT | 2027-01-02 | Its own | Uses the sign-in data of Claude Code directly |
 
 ## Diagram tools
 

@@ -4,6 +4,8 @@ Existing projects that could plug into Tulun, and what each one still lacks. The
 
 Compiled on 2026-12-30 from code and documentation. **Nothing was installed or run.** These are candidates, not choices.
 
+Several of them are Pi Roam plugins. Since [ADR-0031](../adr/0031-bb-as-first-shell.md) the first shell is bb, and those don't run there. They need an adapter or a replacement.
+
 | Function | Candidate | Licence | Last commit | What it offers | What is missing |
 | --- | --- | --- | --- | --- | --- |
 | Isolate the agent | [Gondolin plugin](https://github.com/badlogic/pi-roam-gondolin) | MIT | 2026-12-25 | Pi Roam plugin. The agent works in a small VM and reaches only the folders and sites it is given | Agent tools need Pi Roam 1.13. The code reviewed was 1.12.0 |

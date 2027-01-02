@@ -42,6 +42,7 @@ The trial code is not in this repository yet.
 - **What that trial could not do.** It found only conflicts between exact values. ReqSeq did not stop an agent from approving its own entry. The drawing tool could overwrite hand edits, so the adapter has to guard them.
 - **A page that draws while you talk.** It saves every step, can return to any of them, asks questions and marks decisions. A real agent has answered one sentence there. The follow-up questions and the marking of decisions have only been tested with prepared answers. Its record is kept in the page and not in git.
 - **Four styles of one picture.** [open-slide](https://github.com/open-slide/open-slide) gave layout and colours but no illustrations, so the agent still drew the shapes. The page now has the professional-tool style and a function bar on the left. Daniel has tried the bar. Touch has only been simulated.
+- **The page inside bb.** It ran as a plugin without changes, kept its record and drew from prepared answers. The picture didn't fill the whole screen. There was no real browser and no real agent. See [ADR-0031](adr/0031-bb-as-first-shell.md).
 
 Everything else here comes from reading each project's code and documentation.
 
@@ -49,7 +50,7 @@ Everything else here comes from reading each project's code and documentation.
 
 ```mermaid
 flowchart LR
-  person["Person"] <--> shell["Shell: Pi Roam first"]
+  person["Person"] <--> shell["Shell: bb first"]
   shell <--> core
   shell --> opening
   subgraph tulun["Tulun"]
@@ -79,7 +80,7 @@ flowchart LR
 | Tags | Say what a package is good for, so that the agent can filter by intent | [Accepted](adr/0028-packages-carry-tags.md). The kinds of tag and the way of choosing are proposed there |
 | Protocol | Says what something must do to plug in | [Accepted](adr/0006-plug-in-like-usb.md). Its details are [proposed](adr/0012-protocol-details.md) |
 | Adapter layer | Handles tools that don't match the protocol | [Accepted](adr/0010-agents-write-adapters.md) |
-| Shell | Conversations, members, plugins | [Accepted](adr/0007-pi-roam-as-first-shell.md): Pi Roam first |
+| Shell | Conversations, members, plugins. Runs the person's own agent | [Accepted](adr/0031-bb-as-first-shell.md): bb first. The install script is proposed there |
 | Isolation and rules | Limit what an agent can reach and do | [Proposed](adr/0014-two-permission-layers.md) |
 
 [Mature tools draw](adr/0023-mature-tools-draw.md), and the agent clarifies. For the software package, System Map, Drawhaus and Next AI Draw.io are candidates, and Docuvia is expected to supply code knowledge. For the look, open-slide was tried first. None has been chosen.
@@ -102,7 +103,9 @@ flowchart LR
 - Whether an agent can write an adapter that passes the checks without help.
 - What is lost when a structure moves between tools and back.
 - Whether role checks work in every conversation.
-- Whether the Pi Roam plugins work together. Pi Roam and its plugins are still new.
-- Whether Docuvia can be used from inside a VM. MCP servers that Pi Roam starts locally run outside it.
+- Whether Tulun works in bb with a real Claude Code or Codex, in a real browser, and on Windows.
+- How much of bb's interface has to change before the picture fills the screen.
+- Whether one script can install everything on a computer that has none of it.
+- Whether Docuvia can be used from inside a VM.
 
-Pi Roam's security notes do not cover opening it directly to the internet, so the first version is for people who know each other.
+Anyone who can reach bb's local server can run commands on that computer, so it must not be opened to the internet. The first version is for people who know each other.

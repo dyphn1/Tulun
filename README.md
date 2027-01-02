@@ -65,6 +65,7 @@ Tulun works like a USB port with its own protocol.
 - **Packages** decide what the structure looks like. A picture book package knows characters, scenes and pages. A software package knows modules and flows.
 - **Tags** say what each package is good for. The agent uses them to find the ones that fit your intent.
 - **Tools** that offer a similar function can plug in and be swapped. Mature drawing tools do the drawing, and the agent helps you clarify. Agents write the adapters that handle the differences.
+- **The shell** around Tulun can be swapped too. The first one is bb. It runs the Claude Code or Codex you already have, with your own subscription.
 - **Everything you see is HTML5,** so a drawing tool only has to deliver something that opens in a browser.
 
 The decisions stay with Tulun, whatever is plugged in.
@@ -86,7 +87,7 @@ Later:
 
 - [Decisions](docs/adr/README.md): what is settled and what is only proposed
 - [Architecture](docs/architecture.md): draft for the first version
-- Discussion summaries: conclusions and reasons, [2026-12-30](docs/discussions/2026-12-30.md) and [2026-12-31](docs/discussions/2026-12-31.md)
+- Discussion summaries: conclusions and reasons, [2026-12-30](docs/discussions/2026-12-30.md), [2026-12-31](docs/discussions/2026-12-31.md) and [2027-01-02](docs/discussions/2027-01-02.md)
 - [Diagram tools for the software package](docs/specs/software-diagram-tools.md): draft of what a tool must do to plug in
 - [Projects reviewed](docs/research/README.md): licences, last updates and features
 - [Candidate devices](docs/research/devices.md): existing projects that could plug in, and what is missing
@@ -101,7 +102,7 @@ Later:
 - How are decision states, replacements and conflicts handled? ([ADR-0013](docs/adr/0013-decision-lifecycle.md))
 - Does the protocol work in practice? ([ADR-0012](docs/adr/0012-protocol-details.md))
 - How are isolation and permissions split? ([ADR-0014](docs/adr/0014-two-permission-layers.md))
-- Do users bring their own agent, or does the platform include one?
+- What exactly does the install script do? ([ADR-0031](docs/adr/0031-bb-as-first-shell.md))
 - The name has not been checked for trademarks.
 
 ## Name

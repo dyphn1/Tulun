@@ -50,6 +50,7 @@ flowchart LR
 - When two people disagree, both versions stay and are marked as undecided.
 - The look itself is settled later, with dedicated UI/UX tools or skills. [3] The base style is chosen in [ADR-0030](0030-tool-style-and-function-bar.md).
 - What sits on the left is settled there too: a function bar that stays folded, with the history, the pictures and the next picture.
+- Inside bb, the first shell, the picture doesn't fill the whole screen yet. See [ADR-0031](0031-bb-as-first-shell.md).
 - Who decided what is not shown here. See [ADR-0025](0025-history-recalls-decisions.md).
 
 ## Not decided
